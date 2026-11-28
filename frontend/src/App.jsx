@@ -1,16 +1,16 @@
-import { SimulatorPanel } from './components/SimulatorPanel.jsx';
+import { SimulatorPanel } from './components/layout/SimulatorPanel.jsx';
 import { useWebSocket } from './hooks/useWebSocket.js';
-import { SummaryBar } from './components/SummaryBar.jsx';
+import { SummaryBar } from './components/layout/SummaryBar.jsx';
 import { useGymData } from './hooks/useGymData.js';
 import { useEffect } from 'react';
-import { GymSelect } from './components/GymSelect.jsx';
+import { GymSelect } from './components/layout/GymSelect.jsx';
 import { Dashboard } from './pages/Dashboard.jsx';
 import { Analytics } from './pages/Analytics.jsx';
 import { Anomalies } from './pages/Anomalies.jsx';
 import { useStore } from './store/useStore.js';
-import { LiveDot } from './components/LiveDot.jsx';
-import { Toasts } from './components/Toasts.jsx';
-import { Badge } from './components/Badge.jsx';
+import { LiveDot } from './components/common/LiveDot.jsx';
+import { Toasts } from './components/layout/Toasts.jsx';
+import { Badge } from './components/common/Badge.jsx';
 
 const TABS = [
   { id: 'dashboard', label: 'Live Dashboard' },

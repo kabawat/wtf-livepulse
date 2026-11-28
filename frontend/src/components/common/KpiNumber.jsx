@@ -1,4 +1,4 @@
-import { useCountUp } from '../hooks/useCountUp.js';
+import { useCountUp } from '../../hooks/useCountUp.js';
 
 export function KpiNumber({ value, formatter = (v) => String(v), className = '' }) {
   const animated = useCountUp(value, 400);

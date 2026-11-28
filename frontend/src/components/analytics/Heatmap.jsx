@@ -1,4 +1,4 @@
-import { Panel } from './Panel.jsx';
+import { Panel } from '../common/Panel.jsx';
 
 const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const HOURS = Array.from({ length: 24 }, (_, i) => i);

@@ -52,10 +52,8 @@ function runSql(query, vars = {}) {
       process.env.POSTGRES_DB || 'wtf_livepulse',
       '-tAq',
       ...varArgs,
-      '-c',
-      query,
     ],
-    { cwd: ROOT_DIR, encoding: 'utf8' },
+    { cwd: ROOT_DIR, encoding: 'utf8', input: query },
   ).trim();
 }
 
@@ -674,7 +672,7 @@ async function main() {
 
     pages.push(await openClient(browser));
     report.multiClient = await measureMultiClient(pages);
-    report.gymSwitch = await measureGymSwitch(pages[0], gyms);
+    report.gymSwitch = await measureGymSwitch(pages[0], await apiFetch('/api/gyms'));
     report.anomaly = await measureAnomalyLatency(pages);
     report.dismiss = await measureDismissal(pages[0]);
     report.reset = await measureReset(pages);

@@ -1,49 +1,51 @@
 {
-  "measuredAt": "2026-11-28T18:23:30.496Z",
-  "baseUrl": "http://localhost:3000",
+  "measuredAt": "2026-11-28T20:39:03.528Z",
+  "baseUrl": "http://localhost:3010",
   "live": [
     {
       "speed": 1,
       "seconds": 45,
-      "events": 54,
-      "bursts": 22,
+      "timestampSource": "event_payload_timestamp",
+      "events": 57,
+      "bursts": 23,
+      "missingDomUpdates": 0,
       "occupancy": {
         "wsArrival": {
-          "n": 51,
-          "avg": 28.7,
-          "p50": 29.3,
-          "p95": 40.3,
-          "max": 41.4
+          "n": 50,
+          "avg": 26,
+          "p50": 23.9,
+          "p95": 44.3,
+          "max": 60
         },
         "summaryRender": {
-          "n": 17,
-          "avg": 34.6,
-          "p50": 34.3,
-          "p95": 42.9,
-          "max": 42.9
+          "n": 12,
+          "avg": 24.7,
+          "p50": 24.5,
+          "p95": 29.6,
+          "max": 29.6
         },
         "cardSettled": {
-          "n": 19,
-          "avg": 149.2,
-          "p50": 131.3,
-          "p95": 229.9,
-          "max": 229.9
+          "n": 20,
+          "avg": 134,
+          "p50": 125.3,
+          "p95": 184.6,
+          "max": 184.6
         }
       },
       "revenue": {
         "wsArrival": {
-          "n": 3,
-          "avg": 39.9,
-          "p50": 43,
-          "p95": 43.7,
-          "max": 43.7
+          "n": 7,
+          "avg": 30,
+          "p50": 31.2,
+          "p95": 40,
+          "max": 40
         },
         "summaryRender": {
-          "n": 3,
-          "avg": 42.3,
-          "p50": 44.8,
-          "p95": 46.2,
-          "max": 46.2
+          "n": 7,
+          "avg": 32.1,
+          "p50": 33.6,
+          "p95": 42.2,
+          "max": 42.2
         },
         "cardSettled": {
           "n": 0
@@ -53,76 +55,78 @@
     {
       "speed": 10,
       "seconds": 20,
-      "events": 250,
+      "timestampSource": "event_payload_timestamp",
+      "events": 220,
       "bursts": 10,
+      "missingDomUpdates": 0,
       "occupancy": {
         "wsArrival": {
-          "n": 240,
-          "avg": 60.2,
-          "p50": 59.1,
-          "p95": 93.9,
-          "max": 106.1
+          "n": 210,
+          "avg": 43.6,
+          "p50": 42.8,
+          "p95": 70.3,
+          "max": 82.1
         },
         "summaryRender": {
-          "n": 100,
-          "avg": 71.9,
-          "p50": 74.2,
-          "p95": 102.6,
-          "max": 102.6
+          "n": 30,
+          "avg": 34.9,
+          "p50": 34.9,
+          "p95": 34.9,
+          "max": 34.9
         },
         "cardSettled": {
-          "n": 111,
-          "avg": 300.9,
-          "p50": 300.9,
-          "p95": 335.9,
-          "max": 335.9
+          "n": 92,
+          "avg": 249.5,
+          "p50": 257.8,
+          "p95": 314.3,
+          "max": 314.3
         }
       },
       "revenue": {
         "wsArrival": {
           "n": 10,
-          "avg": 80.9,
-          "p50": 82,
-          "p95": 107.5,
-          "max": 107.5
+          "avg": 66,
+          "p50": 66.3,
+          "p95": 84,
+          "max": 84
         },
         "summaryRender": {
           "n": 10,
-          "avg": 82.5,
-          "p50": 83.9,
-          "p95": 109,
-          "max": 109
+          "avg": 68,
+          "p50": 68.3,
+          "p95": 85.8,
+          "max": 85.8
         },
         "cardSettled": {
-          "n": 1,
-          "avg": 476.5,
-          "p50": 476.5,
-          "p95": 476.5,
-          "max": 476.5
+          "n": 0
         }
       }
     }
   ],
   "multiClient": {
-    "clientA": 104,
-    "clientB": 104,
-    "aEventsMissingInB": 0
+    "clientA": 84,
+    "clientB": 84,
+    "aEventsMissingInB": 0,
+    "bEventsMissingInA": 0,
+    "duplicateEventsA": 0,
+    "duplicateEventsB": 0,
+    "orderingMismatches": 0
   },
   "gymSwitch": {
     "switches": 20,
     "firstPaint": {
       "n": 20,
-      "avg": 13.9,
-      "p50": 13.8,
-      "p95": 16.4,
-      "max": 16.4
+      "avg": 14,
+      "p50": 14.7,
+      "p95": 17,
+      "max": 17
     },
     "settled": {
       "n": 20,
-      "avg": 223,
-      "p50": 248,
-      "p95": 364.2,
-      "max": 364.2
+      "avg": 237.7,
+      "p50": 247,
+      "p95": 380,
+      "max": 380
     }
   },
   "anomaly": {
@@ -130,45 +134,45 @@
     "trigger": "226 open sessions (> 90 % of capacity) committed",
     "detect": [
       {
-        "wsArrival": 25212,
-        "badgeRender": 25214
+        "wsArrival": 23652,
+        "badgeRender": 23653
       },
       {
-        "wsArrival": 25212,
-        "badgeRender": 25214
+        "wsArrival": 23652,
+        "badgeRender": 23653
       }
     ],
     "resolve": [
       {
-        "wsArrival": 29723,
-        "badgeRender": 29724
+        "wsArrival": 29738,
+        "badgeRender": 29739
       },
       {
-        "wsArrival": 29723,
-        "badgeRender": 29725
+        "wsArrival": 29739,
+        "badgeRender": 29739
       }
     ]
   },
   "dismiss": {
     "gym": "WTF Gyms — Salt Lake",
-    "uiConfirmToDismissedMs": 99,
+    "uiConfirmToDismissedMs": 95,
     "apiDismissed": true,
     "criticalDismissStatus": null
   },
   "reset": {
     "openAfterReset": 0,
-    "clickingClientMs": 125,
+    "clickingClientMs": 89,
     "otherClientSummary": "ALL GYMS OCCUPANCY 0 / 1,860"
   },
   "reconnect": {
-    "backendRestartMs": 269,
+    "backendRestartMs": 305,
     "wsOpenAgainMs": [
-      1080,
-      1080
+      1097,
+      1097
     ],
     "eventsAfterReconnect": [
-      15,
-      15
+      17,
+      17
     ]
   },
   "eventTypesSeen": [
@@ -177,5 +181,7 @@
     "CHECKIN_EVENT",
     "CHECKOUT_EVENT",
     "PAYMENT_EVENT"
-  ]
+  ],
+  "failures": [],
+  "passed": true
 }

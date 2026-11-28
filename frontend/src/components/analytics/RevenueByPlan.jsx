@@ -1,6 +1,6 @@
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell } from 'recharts';
-import { Panel } from './Panel.jsx';
-import { formatCurrency } from '../lib/format.js';
+import { Panel } from '../common/Panel.jsx';
+import { formatCurrency } from '../../lib/format.js';
 
 const RANGES = ['7d', '30d', '90d'];
 const PLAN_COLORS = { monthly: '#14b8a6', quarterly: '#38bdf8', annual: '#a78bfa' };

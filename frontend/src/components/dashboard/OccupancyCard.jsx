@@ -1,15 +1,15 @@
-import { useStore } from '../store/useStore.js';
-import { Panel } from './Panel.jsx';
-import { KpiNumber } from './KpiNumber.jsx';
-import { LiveDot } from './LiveDot.jsx';
-import { formatNumber, formatPct, occupancyBgColor, occupancyColor } from '../lib/format.js';
+import { useStore } from '../../store/useStore.js';
+import { Panel } from '../common/Panel.jsx';
+import { KpiNumber } from '../common/KpiNumber.jsx';
+import { LiveDot } from '../common/LiveDot.jsx';
+import { formatNumber, formatPct, occupancyBgColor, occupancyColor } from '../../lib/format.js';
 
 export function OccupancyCard({ onRetry }) {
-  const gym = useStore((s) => (s.selectedGymId ? s.gyms.byId[s.selectedGymId] : null));
-  const live = useStore((s) => (s.selectedGymId ? s.live.byGym[s.selectedGymId] : null));
   const wsStatus = useStore((s) => s.ws.status);
   const loading = useStore((s) => s.loading.gyms || (s.loading.live && !live));
   const error = useStore((s) => s.errors.gyms || s.errors.live);
+  const live = useStore((s) => (s.selectedGymId ? s.live.byGym[s.selectedGymId] : null));
+  const gym = useStore((s) => (s.selectedGymId ? s.gyms.byId[s.selectedGymId] : null));
 
   const occupancy = gym?.current_occupancy ?? live?.current_occupancy ?? null;
   const capacity = gym?.capacity ?? live?.capacity ?? null;

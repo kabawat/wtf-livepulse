@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { useStore } from '../store/useStore.js';
+import { useStore } from '../../store/useStore.js';
 
 export function Toasts() {
   const toasts = useStore((s) => s.toasts);

@@ -1,7 +1,7 @@
+import { OccupancyCard } from '../components/dashboard/OccupancyCard.jsx';
+import { ActivityFeed } from '../components/dashboard/ActivityFeed.jsx';
+import { RevenueCard } from '../components/dashboard/RevenueCard.jsx';
 import { useStore } from '../store/useStore.js';
-import { OccupancyCard } from '../components/OccupancyCard.jsx';
-import { RevenueCard } from '../components/RevenueCard.jsx';
-import { ActivityFeed } from '../components/ActivityFeed.jsx';
 
 export function Dashboard() {
   const selectedGymId = useStore((s) => s.selectedGymId);

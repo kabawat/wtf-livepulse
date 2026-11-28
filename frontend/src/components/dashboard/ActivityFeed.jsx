@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
-import { useStore } from '../store/useStore.js';
-import { Panel } from './Panel.jsx';
-import { formatCurrency, formatTime } from '../lib/format.js';
+import { useStore } from '../../store/useStore.js';
+import { Panel } from '../common/Panel.jsx';
+import { formatCurrency, formatTime } from '../../lib/format.js';
 
 const TYPE_STYLES = {
   CHECKIN: { label: 'CHECK-IN', cls: 'bg-ok/15 text-ok border-ok/30' },

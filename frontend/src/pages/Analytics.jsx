@@ -1,24 +1,24 @@
 import { useStore } from '../store/useStore.js';
-import { Heatmap } from '../components/Heatmap.jsx';
-import { RevenueByPlan } from '../components/RevenueByPlan.jsx';
-import { RatioDonut } from '../components/RatioDonut.jsx';
-import { ChurnTable } from '../components/ChurnTable.jsx';
-import { CrossGymChart } from '../components/CrossGymChart.jsx';
+import { Heatmap } from '../components/analytics/Heatmap.jsx';
+import { RevenueByPlan } from '../components/analytics/RevenueByPlan.jsx';
+import { RatioDonut } from '../components/analytics/RatioDonut.jsx';
+import { ChurnTable } from '../components/analytics/ChurnTable.jsx';
+import { CrossGymChart } from '../components/analytics/CrossGymChart.jsx';
 
 export function Analytics() {
+  const fetchGymAnalytics = useStore((s) => s.fetchGymAnalytics);
+  const loadingAnalytics = useStore((s) => s.loading.analytics);
+  const errorAnalytics = useStore((s) => s.errors.analytics);
   const selectedGymId = useStore((s) => s.selectedGymId);
-  const dateRange = useStore((s) => s.dateRange);
+  const fetchCrossGym = useStore((s) => s.fetchCrossGym);
   const setDateRange = useStore((s) => s.setDateRange);
+  const loadingCross = useStore((s) => s.loading.crossGym);
+  const errorCross = useStore((s) => s.errors.crossGym);
+  const dateRange = useStore((s) => s.dateRange);
   const analytics = useStore((s) =>
     s.selectedGymId ? s.analytics[`${s.selectedGymId}:${s.dateRange}`] : null,
   );
   const crossGym = useStore((s) => s.crossGym);
-  const loadingAnalytics = useStore((s) => s.loading.analytics);
-  const loadingCross = useStore((s) => s.loading.crossGym);
-  const errorAnalytics = useStore((s) => s.errors.analytics);
-  const errorCross = useStore((s) => s.errors.crossGym);
-  const fetchGymAnalytics = useStore((s) => s.fetchGymAnalytics);
-  const fetchCrossGym = useStore((s) => s.fetchCrossGym);
 
   const retryAnalytics = () => {
     if (selectedGymId) fetchGymAnalytics(selectedGymId, dateRange);
