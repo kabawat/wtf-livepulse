@@ -1,0 +1,14 @@
+-- Q2: Today's revenue — single gym
+-- Target: < 0.8 ms | Required index: idx_payments_gym_date
+
+Aggregate  (cost=1.41..1.42 rows=1 width=32) (actual time=0.010..0.010 rows=1 loops=1)
+  Buffers: shared hit=2
+  ->  Index Only Scan using idx_payments_date on payments  (cost=0.29..1.40 rows=1 width=5) (actual time=0.010..0.010 rows=0 loops=1)
+        Index Cond: (paid_at >= CURRENT_DATE)
+        Filter: (gym_id = 'd3fe158e-cc8b-4366-9bf1-934713f01525'::uuid)
+        Heap Fetches: 0
+        Buffers: shared hit=2
+Planning:
+  Buffers: shared hit=4
+Planning Time: 0.042 ms
+Execution Time: 0.021 ms

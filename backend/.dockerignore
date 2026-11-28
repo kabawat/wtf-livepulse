@@ -1,0 +1,8 @@
+node_modules
+tests
+coverage
+scripts
+npm-debug.log
+eslint.config.js
+jest.config.js
+.prettierignore

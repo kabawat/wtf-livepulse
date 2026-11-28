@@ -1,0 +1,12 @@
+-- Q3: Churn risk members
+-- Target: < 1 ms | Required index: idx_members_churn_risk
+
+Bitmap Heap Scan on members  (cost=9.42..228.64 rows=611 width=37) (actual time=0.020..0.066 rows=252 loops=1)
+  Recheck Cond: ((last_checkin_at < (now() - '45 days'::interval)) AND (status = 'active'::text))
+  Heap Blocks: exact=91
+  Buffers: shared hit=94
+  ->  Bitmap Index Scan on idx_members_churn_risk  (cost=0.00..9.27 rows=611 width=0) (actual time=0.015..0.015 rows=253 loops=1)
+        Index Cond: (last_checkin_at < (now() - '45 days'::interval))
+        Buffers: shared hit=3
+Planning Time: 0.027 ms
+Execution Time: 0.087 ms

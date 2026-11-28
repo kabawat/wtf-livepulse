@@ -1,0 +1,17 @@
+-- Q5: Cross-gym revenue comparison
+-- Target: < 2 ms | Required index: idx_payments_date
+
+Sort  (cost=22.72..22.75 rows=10 width=48) (actual time=0.141..0.141 rows=10 loops=1)
+  Sort Key: (sum(amount)) DESC
+  Sort Method: quicksort  Memory: 25kB
+  Buffers: shared hit=10
+  ->  HashAggregate  (cost=22.43..22.56 rows=10 width=48) (actual time=0.134..0.136 rows=10 loops=1)
+        Group Key: gym_id
+        Batches: 1  Memory Usage: 24kB
+        Buffers: shared hit=10
+        ->  Index Only Scan using idx_payments_date on payments  (cost=0.29..19.47 rows=593 width=21) (actual time=0.015..0.054 rows=600 loops=1)
+              Index Cond: (paid_at >= (now() - '30 days'::interval))
+              Heap Fetches: 1
+              Buffers: shared hit=10
+Planning Time: 0.024 ms
+Execution Time: 0.162 ms

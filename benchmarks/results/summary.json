@@ -1,0 +1,68 @@
+{
+  "queries": [
+    {
+      "id": "Q1",
+      "name": "Live occupancy — single gym",
+      "targetMs": 0.5,
+      "measuredMs": 0.069,
+      "passed": true,
+      "index": "idx_checkins_live_occupancy"
+    },
+    {
+      "id": "Q2",
+      "name": "Today's revenue — single gym",
+      "targetMs": 0.8,
+      "measuredMs": 0.021,
+      "passed": true,
+      "index": "idx_payments_gym_date"
+    },
+    {
+      "id": "Q3",
+      "name": "Churn risk members",
+      "targetMs": 1,
+      "measuredMs": 0.087,
+      "passed": true,
+      "index": "idx_members_churn_risk"
+    },
+    {
+      "id": "Q4",
+      "name": "Peak hour heatmap (7d)",
+      "targetMs": 0.3,
+      "measuredMs": 0.024,
+      "passed": true,
+      "index": "idx_gym_hourly_stats_key"
+    },
+    {
+      "id": "Q5",
+      "name": "Cross-gym revenue comparison",
+      "targetMs": 2,
+      "measuredMs": 0.162,
+      "passed": true,
+      "index": "idx_payments_date"
+    },
+    {
+      "id": "Q6",
+      "name": "Active anomalies — all gyms",
+      "targetMs": 0.3,
+      "measuredMs": 0.013,
+      "passed": true,
+      "index": "idx_anomalies_active"
+    }
+  ],
+  "endpoints": {
+    "live": {
+      "runs": 300,
+      "avg": 1.74,
+      "p50": 1.66,
+      "p95": 2.7,
+      "max": 3.35
+    },
+    "crossGym": {
+      "runs": 300,
+      "avg": 1.1,
+      "p50": 0.99,
+      "p95": 1.92,
+      "max": 3.62
+    }
+  }
+}

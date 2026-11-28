@@ -1,0 +1,11 @@
+-- Q1: Live occupancy — single gym
+-- Target: < 0.5 ms | Required index: idx_checkins_live_occupancy
+
+Aggregate  (cost=2.19..2.20 rows=1 width=8) (actual time=0.056..0.057 rows=1 loops=1)
+  Buffers: shared hit=5
+  ->  Index Only Scan using idx_checkins_live_occupancy on checkins  (cost=0.15..2.07 rows=47 width=0) (actual time=0.017..0.044 rows=278 loops=1)
+        Index Cond: (gym_id = 'd3fe158e-cc8b-4366-9bf1-934713f01525'::uuid)
+        Heap Fetches: 193
+        Buffers: shared hit=5
+Planning Time: 0.025 ms
+Execution Time: 0.069 ms
