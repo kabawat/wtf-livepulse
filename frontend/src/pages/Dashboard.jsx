@@ -1,0 +1,25 @@
+import { useStore } from '../store/useStore.js';
+import { OccupancyCard } from '../components/OccupancyCard.jsx';
+import { RevenueCard } from '../components/RevenueCard.jsx';
+import { ActivityFeed } from '../components/ActivityFeed.jsx';
+
+export function Dashboard() {
+  const selectedGymId = useStore((s) => s.selectedGymId);
+  const fetchInitial = useStore((s) => s.fetchInitial);
+  const fetchGymLive = useStore((s) => s.fetchGymLive);
+
+  const retryLive = () => {
+    fetchInitial();
+    if (selectedGymId) fetchGymLive(selectedGymId);
+  };
+
+  return (
+    <div className="space-y-6">
+      <div className="grid grid-cols-2 gap-6">
+        <OccupancyCard onRetry={retryLive} />
+        <RevenueCard onRetry={retryLive} />
+      </div>
+      <ActivityFeed onRetry={fetchInitial} />
+    </div>
+  );
+}

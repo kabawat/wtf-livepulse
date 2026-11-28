@@ -1,0 +1,23 @@
+random_page_cost evidence — genuine application workload (2026-11-28 23:44 IST, PostgreSQL 15, freshly seeded DB)
+
+Method: the real simulatorService.tick() at speed 10 was driven 5,400 times back to back (= 3 h of 10x
+simulation without the 2 s sleep), with a simulator reset every 500 ticks so members stay available.
+At each checkpoint, after VACUUM ANALYZE (what autovacuum would do), every read statement the services
+issue (getGyms, getGymLive, getGymAnalytics 7d/30d/90d, getCrossGymRevenue, getRecentEvents,
+getAnomalies, the detector metrics query, the simulator tick reads; 12 statements) was EXPLAINed
+under random_page_cost = 4 (PostgreSQL default) and 1.1 (008_planner.sql).
+
+ticks  ≈10x hours  payments(30d)  checkins(3h)  Seq Scans on checkins/payments @4   @1.1
+0      0.0          601             565          0                                    0
+900    0.5          1,501           10,824       0                                    0
+1800   1.0          2,401           21,173       0                                    0
+2700   1.5          3,301           31,512       0                                    0
+3600   2.0          4,201           41,940       0                                    0
+5400   3.0          6,001           62,889       4 (payments: getGyms, cross-gym,     0
+                                                   recent events, detector metrics)
+
+Cross-gym endpoint SQL on the 3-hour dataset (EXPLAIN ANALYZE):
+  random_page_cost = 4   → Seq Scan on payments,                       Execution Time 3.561 ms
+  random_page_cost = 1.1 → Index Only Scan using idx_payments_date,    Execution Time 1.867 ms
+
+pg_settings after migration 008: random_page_cost = 1.1 (source: database)

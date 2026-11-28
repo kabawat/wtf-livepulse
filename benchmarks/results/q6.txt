@@ -1,0 +1,13 @@
+-- Q6: Active anomalies — all gyms
+-- Target: < 0.3 ms | Required index: idx_anomalies_active
+
+Sort  (cost=1.98..2.04 rows=23 width=146) (actual time=0.006..0.006 rows=1 loops=1)
+  Sort Key: detected_at DESC
+  Sort Method: quicksort  Memory: 25kB
+  Buffers: shared hit=1
+  ->  Seq Scan on anomalies  (cost=0.00..1.46 rows=23 width=146) (actual time=0.002..0.002 rows=1 loops=1)
+        Filter: (NOT resolved)
+        Rows Removed by Filter: 1
+        Buffers: shared hit=1
+Planning Time: 0.016 ms
+Execution Time: 0.013 ms

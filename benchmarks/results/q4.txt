@@ -1,0 +1,8 @@
+-- Q4: Peak hour heatmap (7d)
+-- Target: < 0.3 ms | Required index: idx_gym_hourly_stats_key
+
+Index Scan using idx_gym_hourly_stats_key on gym_hourly_stats  (cost=0.28..8.53 rows=126 width=32) (actual time=0.007..0.015 rows=126 loops=1)
+  Index Cond: (gym_id = 'd3fe158e-cc8b-4366-9bf1-934713f01525'::uuid)
+  Buffers: shared hit=4
+Planning Time: 0.012 ms
+Execution Time: 0.024 ms

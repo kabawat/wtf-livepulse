@@ -1,0 +1,23 @@
+# Confidential assignment documents
+docs/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies and build output
+node_modules/
+dist/
+build/
+
+# Test output
+**/coverage/*
+!backend/coverage/coverage.txt
+test-results/
+playwright-report/
+playwright/.cache/
+
+# Logs and OS files
+*.log
+.DS_Store

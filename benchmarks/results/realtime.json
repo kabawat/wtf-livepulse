@@ -1,0 +1,181 @@
+{
+  "measuredAt": "2026-11-28T18:23:30.496Z",
+  "baseUrl": "http://localhost:3000",
+  "live": [
+    {
+      "speed": 1,
+      "seconds": 45,
+      "events": 54,
+      "bursts": 22,
+      "occupancy": {
+        "wsArrival": {
+          "n": 51,
+          "avg": 28.7,
+          "p50": 29.3,
+          "p95": 40.3,
+          "max": 41.4
+        },
+        "summaryRender": {
+          "n": 17,
+          "avg": 34.6,
+          "p50": 34.3,
+          "p95": 42.9,
+          "max": 42.9
+        },
+        "cardSettled": {
+          "n": 19,
+          "avg": 149.2,
+          "p50": 131.3,
+          "p95": 229.9,
+          "max": 229.9
+        }
+      },
+      "revenue": {
+        "wsArrival": {
+          "n": 3,
+          "avg": 39.9,
+          "p50": 43,
+          "p95": 43.7,
+          "max": 43.7
+        },
+        "summaryRender": {
+          "n": 3,
+          "avg": 42.3,
+          "p50": 44.8,
+          "p95": 46.2,
+          "max": 46.2
+        },
+        "cardSettled": {
+          "n": 0
+        }
+      }
+    },
+    {
+      "speed": 10,
+      "seconds": 20,
+      "events": 250,
+      "bursts": 10,
+      "occupancy": {
+        "wsArrival": {
+          "n": 240,
+          "avg": 60.2,
+          "p50": 59.1,
+          "p95": 93.9,
+          "max": 106.1
+        },
+        "summaryRender": {
+          "n": 100,
+          "avg": 71.9,
+          "p50": 74.2,
+          "p95": 102.6,
+          "max": 102.6
+        },
+        "cardSettled": {
+          "n": 111,
+          "avg": 300.9,
+          "p50": 300.9,
+          "p95": 335.9,
+          "max": 335.9
+        }
+      },
+      "revenue": {
+        "wsArrival": {
+          "n": 10,
+          "avg": 80.9,
+          "p50": 82,
+          "p95": 107.5,
+          "max": 107.5
+        },
+        "summaryRender": {
+          "n": 10,
+          "avg": 82.5,
+          "p50": 83.9,
+          "p95": 109,
+          "max": 109
+        },
+        "cardSettled": {
+          "n": 1,
+          "avg": 476.5,
+          "p50": 476.5,
+          "p95": 476.5,
+          "max": 476.5
+        }
+      }
+    }
+  ],
+  "multiClient": {
+    "clientA": 104,
+    "clientB": 104,
+    "aEventsMissingInB": 0
+  },
+  "gymSwitch": {
+    "switches": 20,
+    "firstPaint": {
+      "n": 20,
+      "avg": 13.9,
+      "p50": 13.8,
+      "p95": 16.4,
+      "max": 16.4
+    },
+    "settled": {
+      "n": 20,
+      "avg": 223,
+      "p50": 248,
+      "p95": 364.2,
+      "max": 364.2
+    }
+  },
+  "anomaly": {
+    "gym": "Powai",
+    "trigger": "226 open sessions (> 90 % of capacity) committed",
+    "detect": [
+      {
+        "wsArrival": 25212,
+        "badgeRender": 25214
+      },
+      {
+        "wsArrival": 25212,
+        "badgeRender": 25214
+      }
+    ],
+    "resolve": [
+      {
+        "wsArrival": 29723,
+        "badgeRender": 29724
+      },
+      {
+        "wsArrival": 29723,
+        "badgeRender": 29725
+      }
+    ]
+  },
+  "dismiss": {
+    "gym": "WTF Gyms — Salt Lake",
+    "uiConfirmToDismissedMs": 99,
+    "apiDismissed": true,
+    "criticalDismissStatus": null
+  },
+  "reset": {
+    "openAfterReset": 0,
+    "clickingClientMs": 125,
+    "otherClientSummary": "ALL GYMS OCCUPANCY 0 / 1,860"
+  },
+  "reconnect": {
+    "backendRestartMs": 269,
+    "wsOpenAgainMs": [
+      1080,
+      1080
+    ],
+    "eventsAfterReconnect": [
+      15,
+      15
+    ]
+  },
+  "eventTypesSeen": [
+    "ANOMALY_DETECTED",
+    "ANOMALY_RESOLVED",
+    "CHECKIN_EVENT",
+    "CHECKOUT_EVENT",
+    "PAYMENT_EVENT"
+  ]
+}
