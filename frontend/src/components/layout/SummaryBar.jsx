@@ -1,5 +1,5 @@
-import { useStore } from '../store/useStore.js';
-import { formatCurrency, formatNumber, occupancyColor } from '../lib/format.js';
+import { useStore } from '../../store/useStore.js';
+import { formatCurrency, formatNumber, occupancyColor } from '../../lib/format.js';
 
 export function SummaryBar() {
   const gymsById = useStore((s) => s.gyms.byId);

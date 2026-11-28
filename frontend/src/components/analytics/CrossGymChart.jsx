@@ -1,6 +1,6 @@
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer } from 'recharts';
-import { Panel } from './Panel.jsx';
-import { formatCurrency } from '../lib/format.js';
+import { Panel } from '../common/Panel.jsx';
+import { formatCurrency } from '../../lib/format.js';
 
 export function CrossGymChart({ data, loading, error, onRetry }) {
   const chartData = (data || []).map((g) => ({

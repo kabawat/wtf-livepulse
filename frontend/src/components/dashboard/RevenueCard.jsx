@@ -1,7 +1,7 @@
-import { useStore } from '../store/useStore.js';
-import { Panel } from './Panel.jsx';
-import { KpiNumber } from './KpiNumber.jsx';
-import { formatCurrency } from '../lib/format.js';
+import { useStore } from '../../store/useStore.js';
+import { Panel } from '../common/Panel.jsx';
+import { KpiNumber } from '../common/KpiNumber.jsx';
+import { formatCurrency } from '../../lib/format.js';
 
 export function RevenueCard({ onRetry }) {
   const gym = useStore((s) => (s.selectedGymId ? s.gyms.byId[s.selectedGymId] : null));

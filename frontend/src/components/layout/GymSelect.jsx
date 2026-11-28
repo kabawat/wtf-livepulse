@@ -1,4 +1,4 @@
-import { useStore } from '../store/useStore.js';
+import { useStore } from '../../store/useStore.js';
 
 export function GymSelect() {
   const gymsById = useStore((s) => s.gyms.byId);

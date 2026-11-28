@@ -1,4 +1,4 @@
-import { useStore } from '../store/useStore.js';
+import { useStore } from '../../store/useStore.js';
 
 const SPEEDS = [1, 5, 10];
 

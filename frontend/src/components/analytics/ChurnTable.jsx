@@ -1,5 +1,5 @@
-import { Panel } from './Panel.jsx';
-import { formatDate } from '../lib/format.js';
+import { Panel } from '../common/Panel.jsx';
+import { formatDate } from '../../lib/format.js';
 
 export function ChurnTable({ data, loading, error, onRetry }) {
   const rows = data || [];

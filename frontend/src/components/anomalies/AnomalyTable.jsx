@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { useStore } from '../store/useStore.js';
-import { Panel } from './Panel.jsx';
-import { formatDateTime } from '../lib/format.js';
+import { useStore } from '../../store/useStore.js';
+import { Panel } from '../common/Panel.jsx';
+import { formatDateTime } from '../../lib/format.js';
 
 const TYPE_LABELS = {
   zero_checkins: 'Zero Check-ins',

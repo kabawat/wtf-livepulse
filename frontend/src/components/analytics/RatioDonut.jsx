@@ -1,5 +1,5 @@
 import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer } from 'recharts';
-import { Panel } from './Panel.jsx';
+import { Panel } from '../common/Panel.jsx';
 
 const COLORS = ['#14b8a6', '#a78bfa'];
 
