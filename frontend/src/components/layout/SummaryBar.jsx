@@ -37,7 +37,7 @@ export function SummaryBar() {
     totalCapacity > 0 ? Math.min(100, Math.round((totalOccupancy / totalCapacity) * 1000) / 10) : 0;
 
   return (
-    <div data-testid="summary-bar" className="grid grid-cols-4 gap-4">
+    <div data-testid="summary-bar" className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
       <div className="flex flex-col gap-2.5 rounded-[14px] border border-line bg-card bg-gradient-to-b from-white/[0.015] to-transparent px-5 py-4 transition hover:border-[#2a374f]">
         <div className="flex items-center justify-between">
           <span className="text-xs font-medium text-[#9aa6bd]">All Gyms Occupancy</span>

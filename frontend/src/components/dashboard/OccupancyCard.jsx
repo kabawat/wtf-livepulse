@@ -16,8 +16,8 @@ export function OccupancyCard({ onRetry }) {
   const loading = useStore((s) => s.loading.gyms || (s.loading.live && !live));
   const error = useStore((s) => s.errors.gyms || s.errors.live);
 
-  const occupancy = gym?.current_occupancy ?? live?.current_occupancy ?? null;
-  const capacity = gym?.capacity ?? live?.capacity ?? null;
+  const occupancy = live?.current_occupancy ?? gym?.current_occupancy ?? null;
+  const capacity = live?.capacity ?? gym?.capacity ?? null;
   const pct =
     occupancy !== null && capacity > 0 ? Math.round((occupancy * 1000) / capacity) / 10 : null;
   const status = statusMeta(pct);

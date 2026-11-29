@@ -26,7 +26,10 @@ export function RatioDonut({ data, loading, error, onRetry }) {
       {total === 0 ? (
         <p className="py-16 text-center text-sm text-muted">No payments in the last 30 days.</p>
       ) : (
-        <div className="flex items-center gap-7" data-testid="ratio-donut">
+        <div
+          className="flex flex-col items-center gap-6 sm:flex-row sm:gap-7"
+          data-testid="ratio-donut"
+        >
           <div className="relative h-[180px] w-[180px] shrink-0">
             <ResponsiveContainer width="100%" height="100%">
               <PieChart>
@@ -61,7 +64,7 @@ export function RatioDonut({ data, loading, error, onRetry }) {
             </div>
           </div>
 
-          <div className="grid flex-1 gap-3.5">
+          <div className="grid w-full flex-1 gap-3.5">
             {chartData.map((item) => (
               <div
                 key={item.name}

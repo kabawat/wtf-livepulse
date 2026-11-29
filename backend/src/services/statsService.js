@@ -261,44 +261,65 @@ async function getRecentEvents(db, limit = 20) {
   const { rows } = await db.query(
     `
     SELECT * FROM (
-      SELECT
-        'CHECKIN' AS type,
-        c.gym_id,
-        g.name AS gym_name,
-        m.name AS member_name,
-        c.checked_in AS timestamp,
-        NULL::float8 AS amount,
-        NULL::text AS plan_type
-      FROM checkins c
-      JOIN members m ON m.id = c.member_id
-      JOIN gyms g ON g.id = c.gym_id
-      WHERE c.checked_in >= NOW() - INTERVAL '24 hours'
+      (
+        SELECT
+          'CHECKIN' AS type,
+          c.gym_id,
+          g.name AS gym_name,
+          m.name AS member_name,
+          c.checked_in AS timestamp,
+          NULL::float8 AS amount,
+          NULL::text AS plan_type
+        FROM (
+          SELECT gym_id, member_id, checked_in
+          FROM checkins
+          WHERE checked_in >= NOW() - INTERVAL '24 hours'
+          ORDER BY checked_in DESC
+          LIMIT $1
+        ) c
+        JOIN members m ON m.id = c.member_id
+        JOIN gyms g ON g.id = c.gym_id
+      )
       UNION ALL
-      SELECT
-        'CHECKOUT' AS type,
-        c.gym_id,
-        g.name AS gym_name,
-        m.name AS member_name,
-        c.checked_out AS timestamp,
-        NULL::float8 AS amount,
-        NULL::text AS plan_type
-      FROM checkins c
-      JOIN members m ON m.id = c.member_id
-      JOIN gyms g ON g.id = c.gym_id
-      WHERE c.checked_in >= NOW() - INTERVAL '24 hours' AND c.checked_out IS NOT NULL
+      (
+        SELECT
+          'CHECKOUT' AS type,
+          c.gym_id,
+          g.name AS gym_name,
+          m.name AS member_name,
+          c.checked_out AS timestamp,
+          NULL::float8 AS amount,
+          NULL::text AS plan_type
+        FROM (
+          SELECT gym_id, member_id, checked_out
+          FROM checkins
+          WHERE checked_out >= NOW() - INTERVAL '24 hours' AND checked_out IS NOT NULL
+          ORDER BY checked_out DESC
+          LIMIT $1
+        ) c
+        JOIN members m ON m.id = c.member_id
+        JOIN gyms g ON g.id = c.gym_id
+      )
       UNION ALL
-      SELECT
-        'PAYMENT' AS type,
-        p.gym_id,
-        g.name AS gym_name,
-        m.name AS member_name,
-        p.paid_at AS timestamp,
-        p.amount::float8 AS amount,
-        p.plan_type
-      FROM payments p
-      JOIN members m ON m.id = p.member_id
-      JOIN gyms g ON g.id = p.gym_id
-      WHERE p.paid_at >= NOW() - INTERVAL '24 hours'
+      (
+        SELECT
+          'PAYMENT' AS type,
+          p.gym_id,
+          g.name AS gym_name,
+          m.name AS member_name,
+          p.paid_at AS timestamp,
+          p.amount::float8 AS amount,
+          p.plan_type
+        FROM (
+          SELECT gym_id, member_id, paid_at, amount, plan_type
+          FROM payments
+          WHERE paid_at >= NOW() - INTERVAL '24 hours'
+          ORDER BY paid_at DESC
+          LIMIT $1
+        ) p
+        JOIN members m ON m.id = p.member_id
+        JOIN gyms g ON g.id = p.gym_id
+      )
     ) combined
     ORDER BY timestamp DESC
     LIMIT $1

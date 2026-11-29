@@ -135,6 +135,8 @@ describe('indexes', () => {
       idx_members_churn_risk: "btree (last_checkin_at) WHERE (status = 'active'::text)",
       idx_members_gym_id: 'btree (gym_id)',
       idx_checkins_time_brin: 'brin (checked_in)',
+      idx_checkins_checked_in_desc: 'btree (checked_in DESC)',
+      idx_checkins_checked_out_desc: 'btree (checked_out DESC) WHERE (checked_out IS NOT NULL)',
       idx_checkins_live_occupancy: 'btree (gym_id, checked_out) WHERE (checked_out IS NULL)',
       idx_checkins_gym_checked_in: 'btree (gym_id, checked_in DESC)',
       idx_checkins_gym_checked_out:

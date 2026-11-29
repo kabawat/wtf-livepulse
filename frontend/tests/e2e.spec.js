@@ -1,9 +1,28 @@
 import { test, expect } from '@playwright/test';
-import { execSync } from 'node:child_process';
+import { execFileSync } from 'node:child_process';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
+
+function psql(args) {
+  const composeArgs = ['compose'];
+  if (process.env.COMPOSE_PROJECT_NAME) {
+    composeArgs.push('-p', process.env.COMPOSE_PROJECT_NAME);
+  }
+  composeArgs.push(
+    'exec',
+    '-T',
+    'db',
+    'psql',
+    '-U',
+    process.env.POSTGRES_USER || 'wtf',
+    '-d',
+    process.env.POSTGRES_DB || 'wtf_livepulse',
+    ...args,
+  );
+  return execFileSync('docker', composeArgs, { cwd: ROOT, encoding: 'utf8' });
+}
 
 test.describe('WTF LivePulse E2E', () => {
   test('1. Dashboard loads 10 gyms with live WS, zero console errors, and fits 1280px', async ({
@@ -95,10 +114,10 @@ test.describe('WTF LivePulse E2E', () => {
     await expect(badge).not.toHaveText('0', { timeout: 5000 });
     const initialCount = Number(await badge.innerText());
 
-    const rawOut = execSync(
-      `docker compose exec -T db psql -U wtf -d wtf_livepulse -tAc "INSERT INTO anomalies (gym_id, type, severity, message) SELECT id, 'zero_checkins', 'warning', 'E2E test anomaly' FROM gyms WHERE name ILIKE '%Powai%' ON CONFLICT (gym_id, type) WHERE resolved = FALSE DO NOTHING RETURNING id;"`,
-      { cwd: ROOT, encoding: 'utf8' },
-    );
+    const rawOut = psql([
+      '-tAc',
+      "INSERT INTO anomalies (gym_id, type, severity, message) SELECT id, 'zero_checkins', 'warning', 'E2E test anomaly' FROM gyms WHERE name ILIKE '%Powai%' ON CONFLICT (gym_id, type) WHERE resolved = FALSE DO NOTHING RETURNING id;",
+    ]);
     const insertedId = rawOut
       .split('\n')
       .map((l) => l.trim())
@@ -106,10 +125,7 @@ test.describe('WTF LivePulse E2E', () => {
 
     if (insertedId) {
       await expect(badge).toHaveText(String(initialCount + 1), { timeout: 3000 });
-      execSync(
-        `docker compose exec -T db psql -U wtf -d wtf_livepulse -c "DELETE FROM anomalies WHERE id = '${insertedId}';"`,
-        { cwd: ROOT, stdio: 'ignore' },
-      );
+      psql(['-c', `DELETE FROM anomalies WHERE id = '${insertedId}';`]);
     }
 
     await page.getByTestId('tab-analytics').click();

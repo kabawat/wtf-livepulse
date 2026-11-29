@@ -3,7 +3,7 @@ const path = require('path');
 const { Client } = require('pg');
 
 const ROOT = path.resolve(__dirname, '../../..');
-const TEST_DB = 'wtf_livepulse_test';
+const TEST_DB = process.env.TEST_DB_NAME || 'wtf_livepulse_test';
 
 function compose(...args) {
   return execFileSync('docker', ['compose', ...args], {
@@ -14,7 +14,8 @@ function compose(...args) {
 }
 
 function adminUrl() {
-  if (process.env.TEST_DATABASE_URL) return new URL(process.env.TEST_DATABASE_URL);
+  const override = process.env.TEST_DATABASE_URL || process.env.DATABASE_URL;
+  if (override) return new URL(override);
   compose('up', '-d', '--wait', 'db');
   const env = JSON.parse(compose('config', '--format', 'json')).services.db.environment;
   const port = compose('port', 'db', '5432').trim().split(':').pop();

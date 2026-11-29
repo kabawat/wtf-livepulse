@@ -82,3 +82,31 @@ export function occupancyBgColor(pct) {
   if (num <= 85) return 'bg-warn';
   return 'bg-crit';
 }
+
+const AVATAR_BG = [
+  'bg-[#1e3a5f]',
+  'bg-[#3b2a5c]',
+  'bg-[#4a2e2a]',
+  'bg-[#1f4a3a]',
+  'bg-[#4a3a1f]',
+  'bg-[#2a3a5c]',
+  'bg-[#4a2a45]',
+  'bg-[#1f3f4a]',
+];
+
+export function getInitials(name) {
+  if (!name) return '—';
+  return name
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((p) => p[0]?.toUpperCase() || '')
+    .join('');
+}
+
+export function getAvatarColor(name) {
+  if (!name) return AVATAR_BG[0];
+  let hash = 0;
+  for (let i = 0; i < name.length; i += 1) hash = (hash + name.charCodeAt(i)) % AVATAR_BG.length;
+  return AVATAR_BG[hash];
+}

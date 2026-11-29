@@ -130,7 +130,7 @@ export function Anomalies() {
         </section>
       )}
 
-      <div className="grid grid-cols-[minmax(0,1fr)_340px] items-start gap-5">
+      <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
         <AnomalyTable onRetry={fetchInitial} />
 
         <aside className="space-y-5">

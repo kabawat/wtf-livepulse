@@ -1,6 +1,3 @@
--- Core schema (TA §5.1). Every statement is repeat-safe.
--- Extensions beyond the TA DDL are the named constraints (uq_*, ck_*).
-
 CREATE TABLE IF NOT EXISTS schema_migrations (
   name       TEXT PRIMARY KEY,
   applied_at TIMESTAMPTZ NOT NULL DEFAULT now()

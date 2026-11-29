@@ -23,6 +23,5 @@ body {
   color: var(--color-text);
   font-family: var(--font-sans);
   font-size: 14px;
-  min-width: 1280px;
   -webkit-font-smoothing: antialiased;
 }

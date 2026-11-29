@@ -13,10 +13,10 @@ export function Panel({
 }) {
   return (
     <section
-      className={`rounded-[14px] border border-line bg-card bg-gradient-to-b from-white/[0.015] to-transparent p-6 ${className}`}
+      className={`rounded-[14px] border border-line bg-card bg-gradient-to-b from-white/[0.015] to-transparent p-4 sm:p-6 ${className}`}
     >
       {(title || action) && (
-        <header className="mb-5 flex items-start justify-between gap-3">
+        <header className="mb-5 flex flex-wrap items-start justify-between gap-3">
           <div>
             {title && <h2 className="text-[15px] font-semibold text-text">{title}</h2>}
             {subtitle && <p className="mt-0.5 text-xs text-muted">{subtitle}</p>}
