@@ -1,35 +1,56 @@
-import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell } from 'recharts';
 import { Panel } from '../common/Panel.jsx';
-import { formatCurrency } from '../../lib/format.js';
+import { formatCurrency, formatNumber } from '../../lib/format.js';
 
 const RANGES = ['7d', '30d', '90d'];
-const PLAN_COLORS = { monthly: '#14b8a6', quarterly: '#38bdf8', annual: '#a78bfa' };
+const PLAN_META = {
+  annual: {
+    label: 'Annual',
+    term: '12 months',
+    dot: 'bg-[#a78bfa]',
+    bar: 'bg-gradient-to-r from-[#7c3aed] to-[#a78bfa]',
+    seg: 'bg-[#a78bfa]',
+  },
+  quarterly: {
+    label: 'Quarterly',
+    term: '3 months',
+    dot: 'bg-[#60a5fa]',
+    bar: 'bg-gradient-to-r from-[#2563eb] to-[#60a5fa]',
+    seg: 'bg-[#60a5fa]',
+  },
+  monthly: {
+    label: 'Monthly',
+    term: '1 month',
+    dot: 'bg-[#22c55e]',
+    bar: 'bg-gradient-to-r from-[#16a34a] to-[#22c55e]',
+    seg: 'bg-[#22c55e]',
+  },
+};
 
 export function RevenueByPlan({ data, dateRange, onDateRangeChange, loading, error, onRetry }) {
-  const chartData = (data || []).map((d) => ({
-    plan: d.plan_type.charAt(0).toUpperCase() + d.plan_type.slice(1),
-    plan_type: d.plan_type,
-    revenue: d.total_revenue,
-    payments: d.payments,
-  }));
+  const rows = [...(data || [])].sort((a, b) => (b.total_revenue || 0) - (a.total_revenue || 0));
+  const totalRevenue = rows.reduce((sum, r) => sum + (r.total_revenue || 0), 0);
+  const maxRevenue = Math.max(1, ...rows.map((r) => r.total_revenue || 0));
 
   return (
     <Panel
       title="Revenue by Plan Type"
-      subtitle={`Membership sales over last ${dateRange}`}
+      subtitle={`Membership sales · last ${dateRange}`}
       loading={loading && !data}
       error={error}
       onRetry={onRetry}
+      className="h-full"
       action={
-        <div className="flex rounded-lg border border-line bg-bg p-0.5">
+        <div className="flex rounded-[7px] bg-bg p-0.5">
           {RANGES.map((r) => (
             <button
               key={r}
               type="button"
               data-testid={`range-${r}`}
               onClick={() => onDateRangeChange(r)}
-              className={`rounded px-2.5 py-1 font-mono text-xs transition ${
-                dateRange === r ? 'bg-accent text-bg font-semibold' : 'text-muted hover:text-text'
+              className={`rounded-[5px] px-2.5 py-1 font-mono text-[11px] transition ${
+                dateRange === r
+                  ? 'bg-[#182133] font-semibold text-text shadow-[inset_0_0_0_1px_#2a374f]'
+                  : 'text-muted hover:text-text'
               }`}
             >
               {r}
@@ -38,31 +59,65 @@ export function RevenueByPlan({ data, dateRange, onDateRangeChange, loading, err
         </div>
       }
     >
-      <div className="h-64 w-full" data-testid="revenue-by-plan">
-        <ResponsiveContainer width="100%" height="100%">
-          <BarChart data={chartData} margin={{ top: 10, right: 16, left: 10, bottom: 5 }}>
-            <XAxis dataKey="plan" stroke="#64748b" fontSize={12} />
-            <YAxis
-              stroke="#64748b"
-              fontSize={12}
-              tickFormatter={(v) => `₹${Math.round(v / 1000)}k`}
-            />
-            <Tooltip
-              contentStyle={{
-                backgroundColor: '#0D0D1A',
-                border: '1px solid #2a2a44',
-                borderRadius: '8px',
-                color: '#E2E8F0',
-              }}
-              formatter={(value) => [formatCurrency(value), 'Revenue']}
-            />
-            <Bar dataKey="revenue" radius={[6, 6, 0, 0]}>
-              {chartData.map((entry) => (
-                <Cell key={entry.plan_type} fill={PLAN_COLORS[entry.plan_type] || '#14b8a6'} />
-              ))}
-            </Bar>
-          </BarChart>
-        </ResponsiveContainer>
+      <div className="space-y-4" data-testid="revenue-by-plan">
+        {rows.length === 0 ? (
+          <p className="py-10 text-center text-sm text-muted">No plan revenue in this window.</p>
+        ) : (
+          <>
+            <div className="grid gap-4">
+              {rows.map((row) => {
+                const meta = PLAN_META[row.plan_type] || PLAN_META.monthly;
+                const share =
+                  totalRevenue > 0 ? Math.round((row.total_revenue / totalRevenue) * 100) : 0;
+                const barWidth = Math.round(((row.total_revenue || 0) / maxRevenue) * 100);
+                return (
+                  <div key={row.plan_type}>
+                    <div className="mb-2 flex items-baseline justify-between">
+                      <span className="flex items-center gap-2 text-sm font-semibold text-text">
+                        <i className={`inline-block h-2.5 w-2.5 rounded-[3px] ${meta.dot}`} />
+                        {meta.label}
+                        <small className="text-xs font-normal text-muted">
+                          · {meta.term} · {formatNumber(row.payments)} sold
+                        </small>
+                      </span>
+                      <span className="font-mono text-[15px] font-semibold text-text">
+                        {formatCurrency(row.total_revenue)}
+                        <small className="ml-1.5 text-xs font-medium text-muted">{share}%</small>
+                      </span>
+                    </div>
+                    <div className="h-2.5 overflow-hidden rounded-full bg-[#111723] shadow-[inset_0_0_0_1px_#1f2a3d]">
+                      <div
+                        className={`h-full rounded-full transition-all duration-300 ${meta.bar}`}
+                        style={{ width: `${barWidth}%` }}
+                      />
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            <div className="mt-5 flex h-2 gap-0.5 overflow-hidden rounded-full">
+              {rows.map((row) => {
+                const meta = PLAN_META[row.plan_type] || PLAN_META.monthly;
+                const pct = totalRevenue > 0 ? (row.total_revenue / totalRevenue) * 100 : 0;
+                return (
+                  <i
+                    key={row.plan_type}
+                    className={`block h-full ${meta.seg}`}
+                    style={{ width: `${pct}%` }}
+                  />
+                );
+              })}
+            </div>
+
+            <div className="flex items-center justify-between pt-1 text-xs text-muted">
+              <span>Total plan revenue</span>
+              <b className="font-mono text-sm font-semibold text-text">
+                {formatCurrency(totalRevenue)}
+              </b>
+            </div>
+          </>
+        )}
       </div>
     </Panel>
   );

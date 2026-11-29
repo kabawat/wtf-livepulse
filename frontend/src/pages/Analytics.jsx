@@ -25,42 +25,50 @@ export function Analytics() {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       <Heatmap
         data={analytics?.heatmap}
         loading={loadingAnalytics}
         error={errorAnalytics}
         onRetry={retryAnalytics}
       />
-      <div className="grid grid-cols-2 gap-6">
-        <RevenueByPlan
-          data={analytics?.revenue_by_plan}
-          dateRange={dateRange}
-          onDateRangeChange={setDateRange}
-          loading={loadingAnalytics}
-          error={errorAnalytics}
-          onRetry={retryAnalytics}
-        />
-        <RatioDonut
-          data={analytics?.new_vs_renewal}
-          loading={loadingAnalytics}
-          error={errorAnalytics}
-          onRetry={retryAnalytics}
-        />
+      <div className="grid grid-cols-12 gap-5">
+        <div className="col-span-7">
+          <RevenueByPlan
+            data={analytics?.revenue_by_plan}
+            dateRange={dateRange}
+            onDateRangeChange={setDateRange}
+            loading={loadingAnalytics}
+            error={errorAnalytics}
+            onRetry={retryAnalytics}
+          />
+        </div>
+        <div className="col-span-5">
+          <RatioDonut
+            data={analytics?.new_vs_renewal}
+            loading={loadingAnalytics}
+            error={errorAnalytics}
+            onRetry={retryAnalytics}
+          />
+        </div>
       </div>
-      <div className="grid grid-cols-2 gap-6">
-        <ChurnTable
-          data={analytics?.churn_risk}
-          loading={loadingAnalytics}
-          error={errorAnalytics}
-          onRetry={retryAnalytics}
-        />
-        <CrossGymChart
-          data={crossGym}
-          loading={loadingCross}
-          error={errorCross}
-          onRetry={fetchCrossGym}
-        />
+      <div className="grid grid-cols-12 gap-5">
+        <div className="col-span-7">
+          <ChurnTable
+            data={analytics?.churn_risk}
+            loading={loadingAnalytics}
+            error={errorAnalytics}
+            onRetry={retryAnalytics}
+          />
+        </div>
+        <div className="col-span-5">
+          <CrossGymChart
+            data={crossGym}
+            loading={loadingCross}
+            error={errorCross}
+            onRetry={fetchCrossGym}
+          />
+        </div>
       </div>
     </div>
   );

@@ -12,12 +12,14 @@ export function Panel({
   className = '',
 }) {
   return (
-    <section className={`rounded-xl border border-line bg-card p-5 ${className}`}>
+    <section
+      className={`rounded-[14px] border border-line bg-card bg-gradient-to-b from-white/[0.015] to-transparent p-6 ${className}`}
+    >
       {(title || action) && (
-        <header className="mb-4 flex items-center justify-between gap-3">
+        <header className="mb-5 flex items-start justify-between gap-3">
           <div>
-            {title && <h2 className="text-sm font-semibold tracking-wide text-text">{title}</h2>}
-            {subtitle && <p className="text-xs text-muted">{subtitle}</p>}
+            {title && <h2 className="text-[15px] font-semibold text-text">{title}</h2>}
+            {subtitle && <p className="mt-0.5 text-xs text-muted">{subtitle}</p>}
           </div>
           {action}
         </header>
