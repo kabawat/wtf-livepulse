@@ -1,6 +1,3 @@
--- Anomaly change notifications (delivered on commit) feed the WebSocket broadcaster,
--- so anomalies written by any client reach the UI. gyms.updated_at is maintained on update.
-
 CREATE OR REPLACE FUNCTION notify_anomaly() RETURNS trigger
 LANGUAGE plpgsql AS $$
 BEGIN

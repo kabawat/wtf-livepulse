@@ -58,8 +58,8 @@ export default function App() {
   return (
     <div className="min-h-screen text-text">
       <header className="sticky top-0 z-30 border-b border-line bg-[#0b0f17]/85 backdrop-blur-md">
-        <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-6 px-7 py-3">
-          <div className="flex items-center gap-6">
+        <div className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-3 px-4 py-3 sm:gap-6 sm:px-7">
+          <div className="flex flex-wrap items-center gap-3 sm:gap-6">
             <div className="flex items-center gap-2.5 whitespace-nowrap text-base font-bold">
               <div className="grid h-[30px] w-[30px] place-items-center rounded-lg bg-gradient-to-br from-[#22c55e] to-[#15803d] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08),0_6px_20px_-6px_rgba(34,197,94,0.35)]">
                 <svg
@@ -79,7 +79,7 @@ export default function App() {
               </span>
             </div>
 
-            <nav className="flex items-center gap-1" aria-label="Primary">
+            <nav className="flex flex-wrap items-center gap-1" aria-label="Primary">
               {TABS.map((t) => (
                 <button
                   key={t.id}
@@ -99,14 +99,14 @@ export default function App() {
             </nav>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-3">
             <LiveDot status={wsStatus} />
             <SimulatorPanel />
           </div>
         </div>
       </header>
 
-      <main className="mx-auto max-w-[1400px] space-y-5 px-7 py-7">
+      <main className="mx-auto max-w-[1400px] space-y-5 px-4 py-5 sm:px-7 sm:py-7">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <h1 className="text-[22px] font-semibold tracking-tight text-text">

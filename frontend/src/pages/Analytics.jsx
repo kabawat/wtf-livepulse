@@ -32,8 +32,8 @@ export function Analytics() {
         error={errorAnalytics}
         onRetry={retryAnalytics}
       />
-      <div className="grid grid-cols-12 gap-5">
-        <div className="col-span-7">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+        <div className="lg:col-span-7">
           <RevenueByPlan
             data={analytics?.revenue_by_plan}
             dateRange={dateRange}
@@ -43,7 +43,7 @@ export function Analytics() {
             onRetry={retryAnalytics}
           />
         </div>
-        <div className="col-span-5">
+        <div className="lg:col-span-5">
           <RatioDonut
             data={analytics?.new_vs_renewal}
             loading={loadingAnalytics}
@@ -52,8 +52,8 @@ export function Analytics() {
           />
         </div>
       </div>
-      <div className="grid grid-cols-12 gap-5">
-        <div className="col-span-7">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+        <div className="lg:col-span-7">
           <ChurnTable
             data={analytics?.churn_risk}
             loading={loadingAnalytics}
@@ -61,7 +61,7 @@ export function Analytics() {
             onRetry={retryAnalytics}
           />
         </div>
-        <div className="col-span-5">
+        <div className="lg:col-span-5">
           <CrossGymChart
             data={crossGym}
             loading={loadingCross}

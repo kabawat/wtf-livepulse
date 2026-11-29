@@ -79,14 +79,22 @@ describe('REST API, WebSocket, Anomaly Engine & Plan Guard', () => {
       );
     }
     const { rows: addedPayments } = await pool.query(
-      'DELETE FROM payments WHERE paid_at >= $1 RETURNING member_id, plan_type',
+      'DELETE FROM payments WHERE paid_at >= $1 RETURNING member_id',
       [testStartTime],
     );
-    for (const p of addedPayments) {
-      const days = p.plan_type === 'annual' ? 365 : p.plan_type === 'quarterly' ? 90 : 30;
+    if (addedPayments.length > 0) {
+      const mIds = [...new Set(addedPayments.map((r) => r.member_id))];
       await pool.query(
-        'UPDATE members SET plan_expires_at = plan_expires_at - make_interval(days => $2) WHERE id = $1',
-        [p.member_id, days],
+        `UPDATE members m
+         SET plan_expires_at = (
+           SELECT MAX(p.paid_at) FROM payments p WHERE p.member_id = m.id
+         ) + CASE m.plan_type
+               WHEN 'annual' THEN INTERVAL '365 days'
+               WHEN 'quarterly' THEN INTERVAL '90 days'
+               ELSE INTERVAL '30 days'
+             END
+         WHERE m.id = ANY($1::uuid[])`,
+        [mIds],
       );
     }
     if (openCheckinIds.length > 0) {

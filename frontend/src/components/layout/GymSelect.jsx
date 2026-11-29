@@ -7,7 +7,7 @@ export function GymSelect() {
   const setSelectedGymId = useStore((s) => s.setSelectedGymId);
 
   return (
-    <div className="relative">
+    <div className="relative w-full sm:w-auto">
       <svg
         viewBox="0 0 24 24"
         fill="none"
@@ -25,7 +25,7 @@ export function GymSelect() {
         data-testid="gym-select"
         value={selectedGymId || ''}
         onChange={(e) => setSelectedGymId(e.target.value)}
-        className="min-w-[300px] cursor-pointer appearance-none rounded-[10px] border border-line bg-card py-2.5 pl-9 pr-9 text-sm font-medium text-text transition hover:border-[#2a374f] focus:border-accent focus:outline-none focus:ring-3 focus:ring-accent/15"
+        className="w-full cursor-pointer appearance-none rounded-[10px] border border-line bg-card py-2.5 pl-9 pr-9 text-sm font-medium text-text transition hover:border-[#2a374f] focus:border-accent focus:outline-none focus:ring-3 focus:ring-accent/15 sm:w-auto sm:min-w-[300px]"
       >
         {gymOrder.length === 0 ? (
           <option value="">Loading gyms…</option>

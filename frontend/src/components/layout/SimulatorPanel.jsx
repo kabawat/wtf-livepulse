@@ -12,7 +12,7 @@ export function SimulatorPanel() {
   const isRunning = sim.status === 'running';
 
   return (
-    <div className="flex items-center gap-2 rounded-[10px] border border-line bg-[#111723] py-1 pl-3 pr-1">
+    <div className="flex flex-wrap items-center gap-2 rounded-[10px] border border-line bg-[#111723] py-1 pl-3 pr-1">
       <span className="text-xs font-medium text-muted">Simulator</span>
       <div className="flex items-center rounded-[7px] bg-bg p-0.5">
         {SPEEDS.map((sp) => (

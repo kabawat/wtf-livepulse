@@ -14,7 +14,10 @@ export function Toasts() {
   if (toasts.length === 0) return null;
 
   return (
-    <div className="fixed right-5 bottom-5 z-50 flex w-96 flex-col gap-2" data-testid="toasts">
+    <div
+      className="fixed right-3 bottom-5 left-3 z-50 flex flex-col gap-2 sm:right-5 sm:left-auto sm:w-96"
+      data-testid="toasts"
+    >
       {toasts.map((t) => (
         <div
           key={t.id}

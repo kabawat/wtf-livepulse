@@ -52,6 +52,7 @@ export const useStore = create((set, get) => ({
   ws: { status: 'connecting' },
   sim: { status: 'paused', speed: 1 },
   live: { byGym: {} },
+  wsSeqByGym: {},
   analytics: {},
   crossGym: [],
   toasts: [],
@@ -134,13 +135,45 @@ export const useStore = create((set, get) => ({
 
   fetchGymLive: (gymId, signal) => {
     if (!gymId) return;
+    const startSeq = get().wsSeqByGym[gymId] || 0;
     return fetchPanel(
       set,
       'live',
       `/api/gyms/${gymId}/live`,
       signal,
       'Failed to load live snapshot',
-      (s, snapshot) => ({ live: { byGym: { ...s.live.byGym, [gymId]: snapshot } } }),
+      (s, snapshot) => {
+        const wsAdvanced = (s.wsSeqByGym[gymId] || 0) > startSeq;
+        const existingGym = s.gyms.byId[gymId];
+        const existingLive = s.live.byGym[gymId];
+        const mergedSnapshot =
+          wsAdvanced && existingLive
+            ? {
+                ...snapshot,
+                current_occupancy: existingLive.current_occupancy,
+                capacity_pct: existingLive.capacity_pct,
+                today_revenue: existingLive.today_revenue,
+              }
+            : snapshot;
+        const nextGyms =
+          !wsAdvanced && existingGym
+            ? {
+                ...s.gyms,
+                byId: {
+                  ...s.gyms.byId,
+                  [gymId]: {
+                    ...existingGym,
+                    current_occupancy: snapshot.current_occupancy,
+                    today_revenue: snapshot.today_revenue,
+                  },
+                },
+              }
+            : s.gyms;
+        return {
+          gyms: nextGyms,
+          live: { byGym: { ...s.live.byGym, [gymId]: mergedSnapshot } },
+        };
+      },
     );
   },
 
@@ -242,6 +275,7 @@ export const useStore = create((set, get) => ({
             { current_occupancy: msg.current_occupancy },
             { current_occupancy: msg.current_occupancy, capacity_pct: msg.capacity_pct },
           ),
+          wsSeqByGym: { ...s.wsSeqByGym, [msg.gym_id]: (s.wsSeqByGym[msg.gym_id] || 0) + 1 },
           feed: [feedItem, ...s.feed].slice(0, 20),
         };
       }
@@ -263,6 +297,7 @@ export const useStore = create((set, get) => ({
             { today_revenue: msg.today_total },
             { today_revenue: msg.today_total },
           ),
+          wsSeqByGym: { ...s.wsSeqByGym, [msg.gym_id]: (s.wsSeqByGym[msg.gym_id] || 0) + 1 },
           feed: [feedItem, ...s.feed].slice(0, 20),
         };
       }

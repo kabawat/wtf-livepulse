@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useStore } from '../../store/useStore.js';
 import { Panel } from '../common/Panel.jsx';
-import { formatCurrency, formatTime } from '../../lib/format.js';
+import { formatCurrency, formatTime, getAvatarColor, getInitials } from '../../lib/format.js';
 
 const FILTERS = [
   { id: 'ALL', label: 'All' },
@@ -9,33 +9,6 @@ const FILTERS = [
   { id: 'CHECKOUT', label: 'Check-outs' },
   { id: 'PAYMENT', label: 'Payments' },
 ];
-
-const AVATAR_BG = [
-  'bg-[#1e3a5f]',
-  'bg-[#3b2a5c]',
-  'bg-[#4a2e2a]',
-  'bg-[#1f4a3a]',
-  'bg-[#4a3a1f]',
-  'bg-[#2a3a5c]',
-  'bg-[#4a2a45]',
-  'bg-[#1f3f4a]',
-];
-
-function getInitials(name) {
-  if (!name) return '—';
-  const parts = name.trim().split(/\s+/);
-  return parts
-    .slice(0, 2)
-    .map((p) => p[0]?.toUpperCase() || '')
-    .join('');
-}
-
-function getAvatarColor(name) {
-  if (!name) return AVATAR_BG[0];
-  let hash = 0;
-  for (let i = 0; i < name.length; i += 1) hash = (hash + name.charCodeAt(i)) % AVATAR_BG.length;
-  return AVATAR_BG[hash];
-}
 
 export function ActivityFeed({ onRetry }) {
   const feed = useStore((s) => s.feed);
@@ -57,7 +30,7 @@ export function ActivityFeed({ onRetry }) {
       title="Live Activity Feed"
       subtitle="Last 20 events across all gyms"
       action={
-        <div className="flex items-center gap-1.5">
+        <div className="flex flex-wrap items-center gap-1.5">
           {FILTERS.map((f) => (
             <button
               key={f.id}
@@ -91,7 +64,7 @@ export function ActivityFeed({ onRetry }) {
             return (
               <li
                 key={`${ev.type}-${ev.gym_id}-${ev.member_name}-${ev.timestamp}-${idx}`}
-                className="grid grid-cols-[36px_1fr_auto_auto] items-center gap-3.5 px-1 py-3 transition hover:bg-[#182133]/70"
+                className="grid grid-cols-[36px_1fr_auto] items-center gap-x-3 gap-y-1 px-1 py-3 transition hover:bg-[#182133]/70 sm:grid-cols-[36px_1fr_auto_auto] sm:gap-3.5"
               >
                 <div
                   className={`grid h-9 w-9 place-items-center rounded-full text-xs font-semibold text-text ${getAvatarColor(ev.member_name)}`}

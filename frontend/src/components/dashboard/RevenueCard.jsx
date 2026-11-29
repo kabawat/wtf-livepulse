@@ -1,15 +1,21 @@
 import { useStore } from '../../store/useStore.js';
 import { Panel } from '../common/Panel.jsx';
 import { KpiNumber } from '../common/KpiNumber.jsx';
-import { formatCurrency } from '../../lib/format.js';
+import { formatCurrency, formatTime } from '../../lib/format.js';
 
 export function RevenueCard({ onRetry }) {
   const gym = useStore((s) => (s.selectedGymId ? s.gyms.byId[s.selectedGymId] : null));
   const live = useStore((s) => (s.selectedGymId ? s.live.byGym[s.selectedGymId] : null));
+  const feed = useStore((s) => s.feed);
   const loading = useStore((s) => s.loading.gyms || (s.loading.live && !live));
   const error = useStore((s) => s.errors.gyms || s.errors.live);
 
-  const revenue = gym?.today_revenue ?? live?.today_revenue ?? null;
+  const revenue = live?.today_revenue ?? gym?.today_revenue ?? null;
+  const recentPayments = [
+    ...feed.filter((ev) => ev.gym_id === gym?.id && ev.type === 'PAYMENT'),
+    ...(live?.recent_events || []).filter((ev) => ev.type === 'PAYMENT'),
+  ];
+  const latestPayment = recentPayments[0] || null;
 
   return (
     <Panel
@@ -44,26 +50,16 @@ export function RevenueCard({ onRetry }) {
       <p className="mt-3 text-xs text-[#9aa6bd]">
         Updates in real time as membership payments settle.
       </p>
-      <svg className="mt-4 block h-14 w-full" viewBox="0 0 400 64" preserveAspectRatio="none">
-        <defs>
-          <linearGradient id="revSparkGrad" x1="0" x2="0" y1="0" y2="1">
-            <stop offset="0%" stopColor="#22c55e" stopOpacity="0.28" />
-            <stop offset="100%" stopColor="#22c55e" stopOpacity="0" />
-          </linearGradient>
-        </defs>
-        <path
-          d="M0 58 L30 56 L60 52 L90 53 L120 46 L150 44 L180 38 L210 40 L240 30 L270 27 L300 22 L330 18 L360 14 L400 8 L400 64 L0 64 Z"
-          fill="url(#revSparkGrad)"
-        />
-        <path
-          d="M0 58 L30 56 L60 52 L90 53 L120 46 L150 44 L180 38 L210 40 L240 30 L270 27 L300 22 L330 18 L360 14 L400 8"
-          fill="none"
-          stroke="#22c55e"
-          strokeWidth="2"
-          vectorEffect="non-scaling-stroke"
-        />
-        <circle cx="397" cy="8" r="3.5" fill="#22c55e" />
-      </svg>
+      <div className="mt-5 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-line bg-[#111723] px-3.5 py-2.5 text-xs">
+        <span className="text-muted">Latest settlement</span>
+        {latestPayment ? (
+          <span className="font-mono font-medium text-text">
+            {formatCurrency(latestPayment.amount)} · {formatTime(latestPayment.timestamp)}
+          </span>
+        ) : (
+          <span className="text-muted">No recent settlements in feed</span>
+        )}
+      </div>
     </Panel>
   );
 }

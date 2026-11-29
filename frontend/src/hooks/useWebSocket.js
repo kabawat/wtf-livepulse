@@ -4,11 +4,13 @@ import { useStore } from '../store/useStore.js';
 export function useWebSocket() {
   const setWsStatus = useStore((s) => s.setWsStatus);
   const fetchInitial = useStore((s) => s.fetchInitial);
+  const fetchGymLive = useStore((s) => s.fetchGymLive);
   const handleWsEvent = useStore((s) => s.handleWsEvent);
 
   useEffect(() => {
     let closed = false;
     let attempt = 0;
+    let hasConnected = false;
     let socket = null;
     let retryTimer = null;
     let fetchCtrl = null;
@@ -22,9 +24,16 @@ export function useWebSocket() {
       socket.onopen = () => {
         attempt = 0;
         setWsStatus('open');
-        if (fetchCtrl) fetchCtrl.abort();
-        fetchCtrl = new AbortController();
-        fetchInitial(fetchCtrl.signal);
+        const state = useStore.getState();
+        if (hasConnected || state.errors.gyms) {
+          if (fetchCtrl) fetchCtrl.abort();
+          fetchCtrl = new AbortController();
+          fetchInitial(fetchCtrl.signal);
+          if (state.selectedGymId) {
+            fetchGymLive(state.selectedGymId, fetchCtrl.signal);
+          }
+        }
+        hasConnected = true;
       };
 
       socket.onmessage = (event) => {
@@ -57,5 +66,5 @@ export function useWebSocket() {
       if (fetchCtrl) fetchCtrl.abort();
       if (socket) socket.close();
     };
-  }, [setWsStatus, fetchInitial, handleWsEvent]);
+  }, [setWsStatus, fetchInitial, fetchGymLive, handleWsEvent]);
 }
